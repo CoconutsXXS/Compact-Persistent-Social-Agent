@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <script src="chat.js"></script>
+
+    <div id="chat-container">
+        <div id="messages-container">
+            <textarea id="system-prompt" placeholder="System prompt..." ></textarea>
+        </div>
+
+        <div id="new-message-container">
+            <p data-placeholder="New message..." contenteditable></p>
+            <button id="open-sampler-parameters"></button>
+            <button id="open-formatting-parameters"></button>
+        </div>
+    </div>
+
+    <div id="sampler-parameters-container" class="parameters-menue">
+        <div>
+            <button></button>
+            <h2>Sampler Parameters</h2>
+            
+            <div sampler-param="temperature"> <input type="text" placeholder="0.7"> <input value="0.7" type="range" min="0" max="1" step=".01"> <span>Temperature</span> </div>
+            <div sampler-param="greedy"> <input type="checkbox"><span>Greedy</span> </div>
+            <div sampler-param="top_p"> <input type="text" placeholder="0.9"> <input value="0.9" type="range" min="0" max="1" step=".01"> <span>Top P</span> </div>
+            <div sampler-param="min_p"> <input type="text" placeholder="0.1"> <input value="0.1" type="range" min="0" max="1" step=".01"> <span>Min P</span> </div>
+            <div sampler-param="top_k"> <input type="text" placeholder="50"> <input value="50" type="range" min="0" max="256" step="1"> <span>Top K</span> </div>
+
+            <h3>Penalities</h3>
+            <div sampler-param="use_penality"> <input type="checkbox"><span>Use Penalities</span> </div>
+            <div sampler-param="penalty_last_n"> <input type="text" placeholder="128"> <input value="128" type="range" min="0" max="1024" step="1"> <span>Last N</span> </div>
+            <div sampler-param="penalty_repeat"> <input type="text" placeholder="1.5"> <input value="1.5" type="range" min="0" max="10" step=".01"> <span>Repeat</span> </div>
+            <div sampler-param="penalty_freq"> <input type="text" placeholder="1.7"> <input value="1.7" type="range" min="0" max="10" step=".01"> <span>Frequency</span> </div>
+            <div sampler-param="penalty_present"> <input type="text" placeholder=".98"> <input value=".98" type="range" min="0" max="1" step=".01"> <span>Present</span> </div>
+
+            <div class="spacer"></div>
+            <div sampler-param="use_typical"> <input type="checkbox"><span>Use Typical</span> </div>
+            <div sampler-param="typical"> <input type="text" placeholder=".95"> <input value=".95" type="range" min="0" max="1" step=".01"> <span>Typical</span> </div>
+
+            <h3>Mirostat</h3>
+            <div sampler-param="use_mirostat"> <input type="checkbox"><span>Use Mirostat</span> </div>
+            <div sampler-param="mirostat_seed"> <input type="text" placeholder="-1"> <input value="128" type="range" min="-1" max="1024" step="1"> <span>Seed</span> </div>
+            <div sampler-param="mirostat_tau"> <input type="text" placeholder="5.0"> <input value="5.0" type="range" min="0" max="10" step=".01"> <span>τ</span> </div>
+            <div sampler-param="mirostat_eta"> <input type="text" placeholder=".2"> <input value=".2" type="range" min="0" max="1" step=".01"> <span>η</span> </div>
+
+            <h3>Randomness</h3>
+            <div sampler-param="use_random"> <input type="checkbox"><span>Use Randomness</span> </div>
+            <div sampler-param="random_seed"> <input type="text" placeholder="-1"> <input value="128" type="range" min="-1" max="1024" step="1"> <span>Seed</span> </div>
+        </div>
+    </div>
+
+    <div id="formatting-parameters-container" class="parameters-menue">
+        <div>
+            <button></button>
+            <h2>Formatting Parameters</h2>
+            
+            <div formatting-param="begin"> <input style="width: 12em;" type="text" placeholder="<|begin_of_text|>"> <span>Begin of Text</span> </div>
+            <div formatting-param="turn_start"> <input style="width: 12em;" type="text" placeholder="<|start_header_id|>"> <span>Turn Start</span> </div>
+            <div formatting-param="separator"> <input style="width: 12em;" type="text" placeholder="<|end_header_id|>"> <span>Content Separator</span> </div>
+            <div formatting-param="separator_with_eot"> <input type="checkbox" checked><span>Separator on Unfisihed Turns</span> </div>
+            <div formatting-param="break_after_separator"> <input type="checkbox" checked><span>Break after Separator</span> </div>
+            <div formatting-param="turn_end"> <input style="width: 12em;" type="text" placeholder="<|eot_id|>"> <span>End of Turn</span> </div>
+            <div formatting-param="break_after_turn"> <input type="checkbox"><span>Break after Turn</span> </div>
+
+            <div class="spacer"></div>
+            <div formatting-param="system"> <input style="width: 12em;" type="text" placeholder="system"> <span>System</span> </div>
+            <div formatting-param="user"> <input style="width: 12em;" type="text" placeholder="user"> <span>User</span> </div>
+            <div formatting-param="ai"> <input style="width: 12em;" type="text" placeholder="assistant"> <span>AI</span> </div>
+        </div>
+    </div>
+</body>
+</html>
